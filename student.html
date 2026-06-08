@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+</head>
+<body>
+
+    <h2>Add Student</h2>
+
+    <input type="text" id="name">
+    <button onclick="addStudent()">Add</button>
+
+    <h2>Student List</h2>
+    <pre id="list"></pre>
+
+    <script>
+
+        function addStudent() {
+
+            let name = document.getElementById("name").value;
+
+            fetch("/add?name=" + name)
+                .then(() => {
+                    loadStudents();
+                });
+
+        }
+
+        function loadStudents() {
+
+            fetch("/students")
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById("list").innerText = data;
+                });
+
+        }
+
+        loadStudents();
+
+    </script>
+
+</body>
+</html>
